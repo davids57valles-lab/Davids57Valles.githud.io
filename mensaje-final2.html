@@ -1,0 +1,126 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta by myeya</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #f48fb1;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: 'Comic Sans MS', normal, sans-serif;
+      line-height: 1.6;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 13 de Septiembre de 2025 </h3>
+    <h4>💌 Feliz Cumpleaños </h4>
+    <p>
+      Primero que todo Thara quiero felicitarte por tus cumpleaños, en este día tan especial quiero expresarte todo mi cariño y aprecio. Aunque estemos lejos, quiero que sepas que siempre estás en mis pensamientos. ¡Feliz cumpleaños! Que este día esté lleno de amor, risas y buenos momentos. Te deseo un año lleno de éxitos y sueños cumplidos. ¡Que tengas un día maravilloso!
+    </p>
+    <p>
+      Teniendo en cuenta todas evidencias relacionadas al caso el sospechoso Bradley Vincent Brown fue capturado y analizando la huella del zapato con el tamaño de los pies del detenido  encaja perfectamente con la huella, y no solo eso al parecer la huella del vaso de whisky tomadas en la escena del crimen coincide con la del sospechoso, el tenido confeso todo y no mostraba signos de arepentieminto al parecer era un sociopata, al final todas la acusaciones asia chester eran falsas.
+    </p>
+    <p>
+      El caso fue resuelto gracias a tus esfuerzos te lo agradezco y recuerda el lema de la criminalística “No existe el crimen perfecto, sino malos investigadores” 
+    </p>
+    <p>
+      Espero te haya gustado el caso lo hice con mucho cariño especialmente para ti.
+    </p>
+  </div>
+</div>
+<script>
+  const correctPassword = '1309';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+</body>
+</html>
